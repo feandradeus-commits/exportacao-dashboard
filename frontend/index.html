@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ComexStat — Carnes & Lácteos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0D1117;
+  --bg2:       #161B22;
+  --bg3:       #21262D;
+  --border:    #30363D;
+  --text:      #E6EDF3;
+  --text2:     #8B949E;
+  --text3:     #6E7681;
+  --green:     #3FB950;
+  --blue:      #58A6FF;
+  --orange:    #F0883E;
+  --purple:    #BC8CFF;
+  --red:       #FF7B72;
+  --accent:    #238636;
+  --accent2:   #1F6FEB;
+  --radius:    8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.logo-icon {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+
+.header-meta {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+/* ── Sidebar ── */
+aside {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 8px;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+
+select, input[type="number"] {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  outline: none;
+  transition: border-color .15s;
+}
+
+select:focus, input:focus { border-color: var(--blue); }
+
+.periodo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.btn-buscar {
+  background: var(--accent2);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background .15s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-buscar:hover { background: #388bfd; }
+.btn-buscar:disabled { background: var(--bg3); color: var(--text3); cursor: not-allowed; }
+
+.categoria-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pill {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  transition: all .15s;
+  border: 1px solid transparent;
+}
+.pill:hover { background: var(--bg3); color: var(--text); }
+.pill.active {
+  background: rgba(31, 111, 235, .15);
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+/* ── Main ── */
+main {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-x: hidden;
+}
+
+/* ── Loading ── */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(13,17,23,.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  flex-direction: column;
+  gap: 16px;
+}
+.loading-overlay.show { display: flex; }
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  color: var(--text2);
+  font-size: 13px;
+}
+
+/* ── Cards de resumo ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.card-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.2;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.card.green .card-value { color: var(--green); }
+.card.blue  .card-value { color: var(--blue); }
+.card.orange .card-value { color: var(--orange); }
+.card.purple .card-value { color: var(--purple); }
+
+/* ── Gráficos ── */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.chart-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.chart-box.full { grid-column: 1 / -1; }
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.chart-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
+
+.chart-wrap.tall { height: 320px; }
+
+/* ── Tabela de portos ── */
+.table-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: var(--bg3);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .1s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg3); }
+
+tbody td {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+tbody td.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.bar-cell { display: flex; align-items: center; gap: 8px; }
+
+.bar-bg {
+  flex: 1;
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+}
+
+/* ── Estado vazio ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--text3);
+  font-size: 13px;
+}
+
+.empty-icon { font-size: 36px; opacity: .4; }
+
+/* ── Rodapé ── */
+footer {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 16px;
+  font-size: 11px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { border-right: none; border-bottom: 1px solid var(--border); }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .charts-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Consultando API ComexStat...</div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌾</div>
+    ComexStat — Carnes &amp; Lácteos
+  </div>
+  <div class="header-meta" id="headerMeta">Fonte: MDIC / Secretaria de Comércio Exterior</div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div>
+      <div class="sidebar-label">Categoria</div>
+      <div class="categoria-pill" id="categoriaPills">
+        <div class="pill active" data-id="suinos">🐷 Carnes Suínas</div>
+        <div class="pill" data-id="aves">🐔 Carnes de Aves</div>
+        <div class="pill" data-id="lacteos_exp">🥛 Lácteos Exp.</div>
+        <div class="pill" data-id="lacteos_imp">🥛 Lácteos Imp.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-label">Período</div>
+      <div class="filter-group">
+        <div class="periodo-row">
+          <div>
+            <div style="font-size:11px;color:var(--text3);margin-bottom:4px">De</div>
+            <input type="number" id="anoIni" value="2020" min="1997" max="2026">
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Até</div>
+            <input type="number" id="anoFim" value="2024" min="1997" max="2026">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-buscar" id="btnBuscar" onclick="buscarTudo()">
+      ⟳ Atualizar dados
+    </button>
+
+    <div style="font-size:11px;color:var(--text3);line-height:1.6">
+      Dados em tempo real via API pública do MDIC. Atualizados mensalmente com defasagem de ~30 dias.
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="empty-state">
+      <div class="empty-icon">📊</div>
+      <div>Selecione uma categoria e clique em <strong>Atualizar dados</strong></div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ── Configuração ──────────────────────────────────────────────────────────
+// IMPORTANTE: troque pela URL do seu backend no Render.com após o deploy
+const API_URL = "http://localhost:5000";
+
+let categoriaSelecionada = "suinos";
+let chartEvolucao, chartPaises, chartEstados, chartPreco;
+
+Chart.defaults.color = "#8B949E";
+Chart.defaults.borderColor = "#30363D";
+Chart.defaults.font.family = "'Inter', sans-serif";
+
+// ── Pills de categoria ────────────────────────────────────────────────────
+document.querySelectorAll(".pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    categoriaSelecionada = pill.dataset.id;
+  });
+});
+
+// ── Formatação ────────────────────────────────────────────────────────────
+function fmtFOB(v) {
+  if (v >= 1e9) return `US$ ${(v/1e9).toFixed(2)}B`;
+  if (v >= 1e6) return `US$ ${(v/1e6).toFixed(1)}M`;
+  if (v >= 1e3) return `US$ ${(v/1e3).toFixed(0)}K`;
+  return `US$ ${v.toFixed(0)}`;
+}
+
+function fmtKG(v) {
+  if (v >= 1e9) return `${(v/1e9).toFixed(2)}B kg`;
+  if (v >= 1e6) return `${(v/1e6).toFixed(1)}M kg`;
+  if (v >= 1e3) return `${(v/1e3).toFixed(0)}K kg`;
+  return `${v.toFixed(0)} kg`;
+}
+
+function fmtPreco(v) {
+  return `US$ ${v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}/t`;
+}
+
+function fmtNum(v) {
+  return v.toLocaleString('pt-BR');
+}
+
+// ── Loading ───────────────────────────────────────────────────────────────
+function showLoading(msg) {
+  document.getElementById("loading").classList.add("show");
+  document.getElementById("loadingText").textContent = msg || "Consultando API ComexStat...";
+}
+
+function hideLoading() {
+  document.getElementById("loading").classList.remove("show");
+}
+
+// ── Destruir charts ───────────────────────────────────────────────────────
+function destroyChart(chart) {
+  if (chart) { chart.destroy(); }
+  return null;
+}
+
+// ── Buscar tudo ───────────────────────────────────────────────────────────
+async function buscarTudo() {
+  const anoIni = document.getElementById("anoIni").value;
+  const anoFim = document.getElementById("anoFim").value;
+  const btn    = document.getElementById("btnBuscar");
+
+  btn.disabled = true;
+  showLoading("Buscando dados de " + anoIni + " a " + anoFim + "...");
+
+  try {
+    const params = `categoria=${categoriaSelecionada}&ano_ini=${anoIni}&ano_fim=${anoFim}`;
+
+    showLoading("Calculando resumo...");
+    const [resumo, evolucao, paises, estados, portos, preco] = await Promise.all([
+      fetch(`${API_URL}/api/resumo?${params}`).then(r => r.json()),
+      fetch(`${API_URL}/api/evolucao?${params}`).then(r => r.json()),
+      fetch(`${API_URL}/api/paises?${params}&top=10`).then(r => r.json()),
+      fetch(`${API_URL}/api/estados?${params}`).then(r => r.json()),
+      fetch(`${API_URL}/api/portos?${params}`).then(r => r.json()),
+      fetch(`${API_URL}/api/preco_mensal?${params}`).then(r => r.json()),
+    ]);
+
+    renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIni, anoFim);
+
+  } catch(e) {
+    document.getElementById("main").innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <div>Erro ao conectar com o backend.<br>Verifique se o servidor está rodando.</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--red)">${e.message}</div>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    hideLoading();
+  }
+}
+
+// ── Renderizar dashboard ──────────────────────────────────────────────────
+function renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIni, anoFim) {
+  chartEvolucao = destroyChart(chartEvolucao);
+  chartPaises   = destroyChart(chartPaises);
+  chartEstados  = destroyChart(chartEstados);
+  chartPreco    = destroyChart(chartPreco);
+
+  const nomeCategoria = document.querySelector(".pill.active").textContent.trim();
+  const periodoLabel  = anoIni === anoFim ? anoIni : `${anoIni}–${anoFim}`;
+
+  document.getElementById("headerMeta").textContent =
+    `${nomeCategoria} · ${periodoLabel} · MDIC/ComexStat`;
+
+  document.getElementById("main").innerHTML = `
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card green">
+        <div class="card-label">Valor FOB Total</div>
+        <div class="card-value" id="cardFOB">—</div>
+        <div class="card-sub">dólares americanos</div>
+      </div>
+      <div class="card blue">
+        <div class="card-label">Volume Total</div>
+        <div class="card-value" id="cardKG">—</div>
+        <div class="card-sub">quilogramas</div>
+      </div>
+      <div class="card orange">
+        <div class="card-label">Preço Médio</div>
+        <div class="card-value" id="cardPreco">—</div>
+        <div class="card-sub">por tonelada</div>
+      </div>
+      <div class="card purple">
+        <div class="card-label">Registros</div>
+        <div class="card-value" id="cardReg">—</div>
+        <div class="card-sub">linhas de dados</div>
+      </div>
+    </div>
+
+    <!-- Evolução mensal -->
+    <div class="chart-box full">
+      <div class="chart-title">Evolução Mensal — Valor FOB (US$)</div>
+      <div class="chart-sub">Volume financeiro exportado/importado por mês</div>
+      <div class="chart-wrap tall"><canvas id="chartEvolucao"></canvas></div>
+    </div>
+
+    <!-- Países + Preço -->
+    <div class="charts-row">
+      <div class="chart-box">
+        <div class="chart-title">Top 10 Países de Destino</div>
+        <div class="chart-sub">Ranking por valor FOB</div>
+        <div class="chart-wrap"><canvas id="chartPaises"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Preço Médio por Tonelada</div>
+        <div class="chart-sub">US$ por tonelada mês a mês</div>
+        <div class="chart-wrap"><canvas id="chartPreco"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Estados -->
+    <div class="chart-box full">
+      <div class="chart-title">Estados Exportadores — Ranking por FOB</div>
+      <div class="chart-sub">Participação de cada UF no total exportado</div>
+      <div class="chart-wrap"><canvas id="chartEstados"></canvas></div>
+    </div>
+
+    <!-- Tabela de portos -->
+    <div class="table-box">
+      <div class="table-header">
+        <div class="chart-title">Portos e Aduanas de Saída</div>
+        <div class="chart-sub">Top 15 por valor FOB — URF (Unidade da Receita Federal)</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Porto / Aduana</th>
+            <th>Valor FOB (US$)</th>
+            <th>Volume (KG)</th>
+            <th>Participação</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyPortos"></tbody>
+      </table>
+    </div>
+  `;
+
+  // Cards
+  document.getElementById("cardFOB").textContent   = fmtFOB(resumo.total_fob);
+  document.getElementById("cardKG").textContent    = fmtKG(resumo.total_kg);
+  document.getElementById("cardPreco").textContent = fmtPreco(resumo.preco_ton);
+  document.getElementById("cardReg").textContent   = fmtNum(resumo.registros);
+
+  // Gráfico evolução
+  chartEvolucao = new Chart(document.getElementById("chartEvolucao"), {
+    type: "line",
+    data: {
+      labels: evolucao.labels,
+      datasets: [{
+        label: "FOB (US$)",
+        data: evolucao.fob,
+        borderColor: "#58A6FF",
+        backgroundColor: "rgba(88,166,255,.08)",
+        fill: true,
+        tension: .3,
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { maxTicksLimit: 24, font: { size: 10 } } },
+        y: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } }
+      }
+    }
+  });
+
+  // Gráfico países
+  chartPaises = new Chart(document.getElementById("chartPaises"), {
+    type: "bar",
+    data: {
+      labels: paises.labels,
+      datasets: [{
+        label: "FOB (US$)",
+        data: paises.fob,
+        backgroundColor: "rgba(63,185,80,.7)",
+        borderColor: "#3FB950",
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } },
+        y: { ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // Gráfico preço
+  chartPreco = new Chart(document.getElementById("chartPreco"), {
+    type: "line",
+    data: {
+      labels: preco.labels,
+      datasets: [{
+        label: "US$/ton",
+        data: preco.precos,
+        borderColor: "#F0883E",
+        backgroundColor: "rgba(240,136,62,.08)",
+        fill: true,
+        tension: .3,
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { maxTicksLimit: 18, font: { size: 10 } } },
+        y: { ticks: { callback: v => `US$ ${v.toFixed(0)}`, font: { size: 10 } } }
+      }
+    }
+  });
+
+  // Gráfico estados
+  chartEstados = new Chart(document.getElementById("chartEstados"), {
+    type: "bar",
+    data: {
+      labels: estados.labels,
+      datasets: [{
+        label: "FOB (US$)",
+        data: estados.fob,
+        backgroundColor: "rgba(188,140,255,.7)",
+        borderColor: "#BC8CFF",
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: { size: 11 } } },
+        y: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } }
+      }
+    }
+  });
+
+  // Tabela portos
+  const totalPortoFOB = portos.fob.reduce((a,b) => a+b, 0);
+  const tbody = document.getElementById("tbodyPortos");
+  tbody.innerHTML = portos.labels.map((p, i) => {
+    const pct = totalPortoFOB > 0 ? (portos.fob[i] / totalPortoFOB * 100) : 0;
+    return `
+      <tr>
+        <td class="mono">${String(i+1).padStart(2,'0')}</td>
+        <td>${p}</td>
+        <td class="mono">${fmtFOB(portos.fob[i])}</td>
+        <td class="mono">${fmtKG(portos.kg[i])}</td>
+        <td>
+          <div class="bar-cell">
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span class="mono" style="min-width:38px;text-align:right">${pct.toFixed(1)}%</span>
+          </div>
+        </td>
+      </tr>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
