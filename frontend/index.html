@@ -20,14 +20,11 @@
   --orange:    #F0883E;
   --purple:    #BC8CFF;
   --red:       #FF7B72;
-  --accent:    #238636;
   --accent2:   #1F6FEB;
   --radius:    8px;
   --radius-lg: 12px;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 body {
   font-family: 'Inter', sans-serif;
   background: var(--bg);
@@ -36,8 +33,6 @@ body {
   font-size: 14px;
   line-height: 1.5;
 }
-
-/* ── Header ── */
 header {
   background: var(--bg2);
   border-bottom: 1px solid var(--border);
@@ -50,16 +45,7 @@ header {
   top: 0;
   z-index: 100;
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--text);
-}
-
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
 .logo-icon {
   width: 28px; height: 28px;
   background: linear-gradient(135deg, var(--green), var(--blue));
@@ -67,300 +53,96 @@ header {
   display: flex; align-items: center; justify-content: center;
   font-size: 14px;
 }
-
-.header-meta {
-  font-size: 12px;
-  color: var(--text3);
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* ── Layout ── */
-.layout {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  min-height: calc(100vh - 56px);
-}
-
-/* ── Sidebar ── */
+.header-meta { font-size: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 56px); }
 aside {
   background: var(--bg2);
   border-right: 1px solid var(--border);
   padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  display: flex; flex-direction: column; gap: 20px;
 }
-
 .sidebar-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text3);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  margin-bottom: 8px;
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px;
 }
-
 .filter-group { display: flex; flex-direction: column; gap: 6px; }
-
 select, input[type="number"] {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text);
-  padding: 8px 10px;
-  font-size: 13px;
-  font-family: 'Inter', sans-serif;
-  width: 100%;
-  outline: none;
-  transition: border-color .15s;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); padding: 8px 10px; font-size: 13px;
+  font-family: 'Inter', sans-serif; width: 100%; outline: none; transition: border-color .15s;
 }
-
 select:focus, input:focus { border-color: var(--blue); }
-
 .periodo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
 .btn-buscar {
-  background: var(--accent2);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius);
-  padding: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  width: 100%;
-  transition: background .15s;
-  font-family: 'Inter', sans-serif;
+  background: var(--accent2); color: #fff; border: none;
+  border-radius: var(--radius); padding: 10px; font-size: 13px;
+  font-weight: 600; cursor: pointer; width: 100%;
+  transition: background .15s; font-family: 'Inter', sans-serif;
 }
 .btn-buscar:hover { background: #388bfd; }
 .btn-buscar:disabled { background: var(--bg3); color: var(--text3); cursor: not-allowed; }
-
-.categoria-pill {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.pill {
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--text2);
-  transition: all .15s;
-  border: 1px solid transparent;
-}
+.pill { padding: 8px 12px; border-radius: var(--radius); cursor: pointer; font-size: 13px; color: var(--text2); transition: all .15s; border: 1px solid transparent; }
 .pill:hover { background: var(--bg3); color: var(--text); }
-.pill.active {
-  background: rgba(31, 111, 235, .15);
-  border-color: var(--blue);
-  color: var(--blue);
-  font-weight: 500;
-}
+.pill.active { background: rgba(31,111,235,.15); border-color: var(--blue); color: var(--blue); font-weight: 500; }
+.categoria-pill { display: flex; flex-direction: column; gap: 4px; }
 
-/* ── Main ── */
-main {
-  padding: 24px;
+/* Toggle métrica */
+.metrica-toggle {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  overflow-x: hidden;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3px;
+  gap: 3px;
 }
+.metrica-btn {
+  flex: 1; padding: 7px 8px; border: none; border-radius: 6px;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: all .15s;
+  background: transparent; color: var(--text3);
+}
+.metrica-btn.active { background: var(--accent2); color: #fff; }
 
-/* ── Loading ── */
+main { padding: 24px; display: flex; flex-direction: column; gap: 20px; overflow-x: hidden; }
 .loading-overlay {
-  position: fixed; inset: 0;
-  background: rgba(13,17,23,.8);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  flex-direction: column;
-  gap: 16px;
+  position: fixed; inset: 0; background: rgba(13,17,23,.8);
+  display: none; align-items: center; justify-content: center;
+  z-index: 999; flex-direction: column; gap: 16px;
 }
 .loading-overlay.show { display: flex; }
-
-.spinner {
-  width: 40px; height: 40px;
-  border: 3px solid var(--border);
-  border-top-color: var(--blue);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
+.spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-.loading-text {
-  color: var(--text2);
-  font-size: 13px;
-}
-
-/* ── Cards de resumo ── */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.card-label {
-  font-size: 11px;
-  color: var(--text3);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-}
-
-.card-value {
-  font-size: 22px;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  line-height: 1.2;
-}
-
-.card-sub {
-  font-size: 11px;
-  color: var(--text3);
-}
-
+.loading-text { color: var(--text2); font-size: 13px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.card-label { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+.card-value { font-size: 22px; font-weight: 700; font-family: 'JetBrains Mono', monospace; line-height: 1.2; }
+.card-sub { font-size: 11px; color: var(--text3); }
 .card.green .card-value { color: var(--green); }
 .card.blue  .card-value { color: var(--blue); }
 .card.orange .card-value { color: var(--orange); }
 .card.purple .card-value { color: var(--purple); }
-
-/* ── Gráficos ── */
-.charts-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.chart-box {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-}
-
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
 .chart-box.full { grid-column: 1 / -1; }
-
-.chart-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.chart-sub {
-  font-size: 11px;
-  color: var(--text3);
-  margin-bottom: 16px;
-}
-
-.chart-wrap {
-  position: relative;
-  height: 260px;
-}
-
+.chart-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.chart-sub { font-size: 11px; color: var(--text3); margin-bottom: 16px; }
+.chart-wrap { position: relative; height: 260px; }
 .chart-wrap.tall { height: 320px; }
-
-/* ── Tabela de portos ── */
-.table-box {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.table-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-thead th {
-  background: var(--bg3);
-  padding: 10px 16px;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text3);
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  border-bottom: 1px solid var(--border);
-}
-
-tbody tr {
-  border-bottom: 1px solid var(--border);
-  transition: background .1s;
-}
+.table-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.table-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--bg3); padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--border); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--bg3); }
-
-tbody td {
-  padding: 10px 16px;
-  font-size: 13px;
-  color: var(--text);
-}
-
-tbody td.mono {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--text2);
-}
-
+tbody td { padding: 10px 16px; font-size: 13px; color: var(--text); }
+tbody td.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text2); }
 .bar-cell { display: flex; align-items: center; gap: 8px; }
-
-.bar-bg {
-  flex: 1;
-  height: 4px;
-  background: var(--bg3);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--green));
-}
-
-/* ── Estado vazio ── */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 60px 20px;
-  color: var(--text3);
-  font-size: 13px;
-}
-
+.bar-bg { flex: 1; height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); }
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 60px 20px; color: var(--text3); font-size: 13px; }
 .empty-icon { font-size: 36px; opacity: .4; }
-
-/* ── Rodapé ── */
-footer {
-  grid-column: 1/-1;
-  text-align: center;
-  padding: 16px;
-  font-size: 11px;
-  color: var(--text3);
-  border-top: 1px solid var(--border);
-}
-
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   aside { border-right: none; border-bottom: 1px solid var(--border); }
@@ -412,9 +194,15 @@ footer {
       </div>
     </div>
 
-    <button class="btn-buscar" id="btnBuscar" onclick="buscarTudo()">
-      ⟳ Atualizar dados
-    </button>
+    <div>
+      <div class="sidebar-label">Métrica dos gráficos</div>
+      <div class="metrica-toggle">
+        <button class="metrica-btn active" id="btnFOB" onclick="trocarMetrica('fob')">Valor FOB</button>
+        <button class="metrica-btn" id="btnKG" onclick="trocarMetrica('kg')">Volume KG</button>
+      </div>
+    </div>
+
+    <button class="btn-buscar" id="btnBuscar" onclick="buscarTudo()">⟳ Atualizar dados</button>
 
     <div style="font-size:11px;color:var(--text3);line-height:1.6">
       Dados em tempo real via API pública do MDIC. Atualizados mensalmente com defasagem de ~30 dias.
@@ -430,18 +218,20 @@ footer {
 </div>
 
 <script>
-// ── Configuração ──────────────────────────────────────────────────────────
-// IMPORTANTE: troque pela URL do seu backend no Render.com após o deploy
-const API_URL = "https://exportacao-dashboard.onrender.com/";
+const API_URL = "https://exportacao-dashboard.onrender.com";
 
 let categoriaSelecionada = "suinos";
+let metricaSelecionada   = "fob";  // "fob" ou "kg"
 let chartEvolucao, chartPaises, chartEstados, chartPreco;
+
+// Dados em cache para trocar métrica sem nova busca
+let cacheDados = null;
 
 Chart.defaults.color = "#8B949E";
 Chart.defaults.borderColor = "#30363D";
 Chart.defaults.font.family = "'Inter', sans-serif";
 
-// ── Pills de categoria ────────────────────────────────────────────────────
+// ── Pills categoria ───────────────────────────────────────────────────────
 document.querySelectorAll(".pill").forEach(pill => {
   pill.addEventListener("click", () => {
     document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
@@ -450,6 +240,18 @@ document.querySelectorAll(".pill").forEach(pill => {
   });
 });
 
+// ── Toggle métrica ────────────────────────────────────────────────────────
+function trocarMetrica(metrica) {
+  metricaSelecionada = metrica;
+  document.getElementById("btnFOB").classList.toggle("active", metrica === "fob");
+  document.getElementById("btnKG").classList.toggle("active",  metrica === "kg");
+  if (cacheDados) renderDashboard(
+    cacheDados.resumo, cacheDados.evolucao, cacheDados.paises,
+    cacheDados.estados, cacheDados.portos, cacheDados.preco,
+    cacheDados.anoIni, cacheDados.anoFim
+  );
+}
+
 // ── Formatação ────────────────────────────────────────────────────────────
 function fmtFOB(v) {
   if (v >= 1e9) return `US$ ${(v/1e9).toFixed(2)}B`;
@@ -457,51 +259,34 @@ function fmtFOB(v) {
   if (v >= 1e3) return `US$ ${(v/1e3).toFixed(0)}K`;
   return `US$ ${v.toFixed(0)}`;
 }
-
 function fmtKG(v) {
   if (v >= 1e9) return `${(v/1e9).toFixed(2)}B kg`;
   if (v >= 1e6) return `${(v/1e6).toFixed(1)}M kg`;
   if (v >= 1e3) return `${(v/1e3).toFixed(0)}K kg`;
   return `${v.toFixed(0)} kg`;
 }
-
-function fmtPreco(v) {
-  return `US$ ${v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2})}/t`;
-}
-
-function fmtNum(v) {
-  return v.toLocaleString('pt-BR');
-}
+function fmtValor(v) { return metricaSelecionada === "fob" ? fmtFOB(v) : fmtKG(v); }
+function fmtPreco(v) { return `US$ ${v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}/t`; }
+function fmtNum(v)   { return v.toLocaleString('pt-BR'); }
 
 // ── Loading ───────────────────────────────────────────────────────────────
 function showLoading(msg) {
   document.getElementById("loading").classList.add("show");
   document.getElementById("loadingText").textContent = msg || "Consultando API ComexStat...";
 }
+function hideLoading() { document.getElementById("loading").classList.remove("show"); }
 
-function hideLoading() {
-  document.getElementById("loading").classList.remove("show");
-}
-
-// ── Destruir charts ───────────────────────────────────────────────────────
-function destroyChart(chart) {
-  if (chart) { chart.destroy(); }
-  return null;
-}
+function destroyChart(c) { if (c) c.destroy(); return null; }
 
 // ── Buscar tudo ───────────────────────────────────────────────────────────
 async function buscarTudo() {
   const anoIni = document.getElementById("anoIni").value;
   const anoFim = document.getElementById("anoFim").value;
   const btn    = document.getElementById("btnBuscar");
-
   btn.disabled = true;
-  showLoading("Buscando dados de " + anoIni + " a " + anoFim + "...");
-
+  showLoading(`Buscando dados de ${anoIni} a ${anoFim}...`);
   try {
     const params = `categoria=${categoriaSelecionada}&ano_ini=${anoIni}&ano_fim=${anoFim}`;
-
-    showLoading("Calculando resumo...");
     const [resumo, evolucao, paises, estados, portos, preco] = await Promise.all([
       fetch(`${API_URL}/api/resumo?${params}`).then(r => r.json()),
       fetch(`${API_URL}/api/evolucao?${params}`).then(r => r.json()),
@@ -510,9 +295,8 @@ async function buscarTudo() {
       fetch(`${API_URL}/api/portos?${params}`).then(r => r.json()),
       fetch(`${API_URL}/api/preco_mensal?${params}`).then(r => r.json()),
     ]);
-
+    cacheDados = { resumo, evolucao, paises, estados, portos, preco, anoIni, anoFim };
     renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIni, anoFim);
-
   } catch(e) {
     document.getElementById("main").innerHTML = `
       <div class="empty-state">
@@ -526,21 +310,22 @@ async function buscarTudo() {
   }
 }
 
-// ── Renderizar dashboard ──────────────────────────────────────────────────
+// ── Renderizar ────────────────────────────────────────────────────────────
 function renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIni, anoFim) {
   chartEvolucao = destroyChart(chartEvolucao);
   chartPaises   = destroyChart(chartPaises);
   chartEstados  = destroyChart(chartEstados);
   chartPreco    = destroyChart(chartPreco);
 
-  const nomeCategoria = document.querySelector(".pill.active").textContent.trim();
-  const periodoLabel  = anoIni === anoFim ? anoIni : `${anoIni}–${anoFim}`;
+  const isFOB        = metricaSelecionada === "fob";
+  const nomeCateg    = document.querySelector(".pill.active").textContent.trim();
+  const periodoLabel = anoIni === anoFim ? anoIni : `${anoIni}–${anoFim}`;
+  const metricaLabel = isFOB ? "Valor FOB (US$)" : "Volume (KG)";
 
   document.getElementById("headerMeta").textContent =
-    `${nomeCategoria} · ${periodoLabel} · MDIC/ComexStat`;
+    `${nomeCateg} · ${periodoLabel} · MDIC/ComexStat`;
 
   document.getElementById("main").innerHTML = `
-    <!-- Cards -->
     <div class="cards">
       <div class="card green">
         <div class="card-label">Valor FOB Total</div>
@@ -564,39 +349,35 @@ function renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIn
       </div>
     </div>
 
-    <!-- Evolução mensal -->
     <div class="chart-box full">
-      <div class="chart-title">Evolução Mensal — Valor FOB (US$)</div>
-      <div class="chart-sub">Volume financeiro exportado/importado por mês</div>
+      <div class="chart-title">Evolução Mensal — ${metricaLabel}</div>
+      <div class="chart-sub">Por mês no período selecionado</div>
       <div class="chart-wrap tall"><canvas id="chartEvolucao"></canvas></div>
     </div>
 
-    <!-- Países + Preço -->
     <div class="charts-row">
       <div class="chart-box">
         <div class="chart-title">Top 10 Países de Destino</div>
-        <div class="chart-sub">Ranking por valor FOB</div>
+        <div class="chart-sub">${metricaLabel}</div>
         <div class="chart-wrap"><canvas id="chartPaises"></canvas></div>
       </div>
       <div class="chart-box">
         <div class="chart-title">Preço Médio por Tonelada</div>
-        <div class="chart-sub">US$ por tonelada mês a mês</div>
+        <div class="chart-sub">US$/tonelada mês a mês</div>
         <div class="chart-wrap"><canvas id="chartPreco"></canvas></div>
       </div>
     </div>
 
-    <!-- Estados -->
     <div class="chart-box full">
-      <div class="chart-title">Estados Exportadores — Ranking por FOB</div>
-      <div class="chart-sub">Participação de cada UF no total exportado</div>
+      <div class="chart-title">Estados Exportadores</div>
+      <div class="chart-sub">${metricaLabel} por UF</div>
       <div class="chart-wrap"><canvas id="chartEstados"></canvas></div>
     </div>
 
-    <!-- Tabela de portos -->
     <div class="table-box">
       <div class="table-header">
         <div class="chart-title">Portos e Aduanas de Saída</div>
-        <div class="chart-sub">Top 15 por valor FOB — URF (Unidade da Receita Federal)</div>
+        <div class="chart-sub">Top 15 — ${metricaLabel}</div>
       </div>
       <table>
         <thead>
@@ -605,7 +386,7 @@ function renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIn
             <th>Porto / Aduana</th>
             <th>Valor FOB (US$)</th>
             <th>Volume (KG)</th>
-            <th>Participação</th>
+            <th>Participação ${isFOB ? "FOB" : "KG"}</th>
           </tr>
         </thead>
         <tbody id="tbodyPortos"></tbody>
@@ -613,120 +394,71 @@ function renderDashboard(resumo, evolucao, paises, estados, portos, preco, anoIn
     </div>
   `;
 
-  // Cards
+  // Cards — sempre mostram os dois
   document.getElementById("cardFOB").textContent   = fmtFOB(resumo.total_fob);
   document.getElementById("cardKG").textContent    = fmtKG(resumo.total_kg);
   document.getElementById("cardPreco").textContent = fmtPreco(resumo.preco_ton);
   document.getElementById("cardReg").textContent   = fmtNum(resumo.registros);
 
-  // Gráfico evolução
+  // Dados a usar nos gráficos conforme métrica
+  const dadosEvolucao = isFOB ? evolucao.fob : evolucao.kg;
+  const dadosPaises   = isFOB ? paises.fob   : paises.kg;
+  const dadosEstados  = isFOB ? estados.fob  : estados.kg;
+  const corLinha      = isFOB ? "#58A6FF" : "#3FB950";
+  const corFill       = isFOB ? "rgba(88,166,255,.08)" : "rgba(63,185,80,.08)";
+  const corBarra      = isFOB ? "rgba(88,166,255,.7)"  : "rgba(63,185,80,.7)";
+  const corBordaBarra = isFOB ? "#58A6FF" : "#3FB950";
+  const fmtEixo       = isFOB
+    ? v => fmtFOB(v)
+    : v => { if(v>=1e9) return `${(v/1e9).toFixed(1)}B`; if(v>=1e6) return `${(v/1e6).toFixed(0)}M`; return `${(v/1e3).toFixed(0)}K`; };
+
+  // Evolução
   chartEvolucao = new Chart(document.getElementById("chartEvolucao"), {
     type: "line",
     data: {
       labels: evolucao.labels,
-      datasets: [{
-        label: "FOB (US$)",
-        data: evolucao.fob,
-        borderColor: "#58A6FF",
-        backgroundColor: "rgba(88,166,255,.08)",
-        fill: true,
-        tension: .3,
-        pointRadius: 2,
-        pointHoverRadius: 5,
-        borderWidth: 2,
-      }]
+      datasets: [{ label: metricaLabel, data: dadosEvolucao, borderColor: corLinha, backgroundColor: corFill, fill: true, tension: .3, pointRadius: 2, pointHoverRadius: 5, borderWidth: 2 }]
     },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { maxTicksLimit: 24, font: { size: 10 } } },
-        y: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } }
-      }
-    }
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxTicksLimit: 24, font: { size: 10 } } }, y: { ticks: { callback: fmtEixo, font: { size: 10 } } } } }
   });
 
-  // Gráfico países
+  // Países
   chartPaises = new Chart(document.getElementById("chartPaises"), {
     type: "bar",
     data: {
       labels: paises.labels,
-      datasets: [{
-        label: "FOB (US$)",
-        data: paises.fob,
-        backgroundColor: "rgba(63,185,80,.7)",
-        borderColor: "#3FB950",
-        borderWidth: 1,
-        borderRadius: 4,
-      }]
+      datasets: [{ label: metricaLabel, data: dadosPaises, backgroundColor: corBarra, borderColor: corBordaBarra, borderWidth: 1, borderRadius: 4 }]
     },
-    options: {
-      indexAxis: "y",
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } },
-        y: { ticks: { font: { size: 11 } } }
-      }
-    }
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { callback: fmtEixo, font: { size: 10 } } }, y: { ticks: { font: { size: 11 } } } } }
   });
 
-  // Gráfico preço
+  // Preço (sempre FOB/ton)
   chartPreco = new Chart(document.getElementById("chartPreco"), {
     type: "line",
     data: {
       labels: preco.labels,
-      datasets: [{
-        label: "US$/ton",
-        data: preco.precos,
-        borderColor: "#F0883E",
-        backgroundColor: "rgba(240,136,62,.08)",
-        fill: true,
-        tension: .3,
-        pointRadius: 2,
-        pointHoverRadius: 5,
-        borderWidth: 2,
-      }]
+      datasets: [{ label: "US$/ton", data: preco.precos, borderColor: "#F0883E", backgroundColor: "rgba(240,136,62,.08)", fill: true, tension: .3, pointRadius: 2, pointHoverRadius: 5, borderWidth: 2 }]
     },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { maxTicksLimit: 18, font: { size: 10 } } },
-        y: { ticks: { callback: v => `US$ ${v.toFixed(0)}`, font: { size: 10 } } }
-      }
-    }
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxTicksLimit: 18, font: { size: 10 } } }, y: { ticks: { callback: v => `US$ ${v.toFixed(0)}`, font: { size: 10 } } } } }
   });
 
-  // Gráfico estados
+  // Estados
   chartEstados = new Chart(document.getElementById("chartEstados"), {
     type: "bar",
     data: {
       labels: estados.labels,
-      datasets: [{
-        label: "FOB (US$)",
-        data: estados.fob,
-        backgroundColor: "rgba(188,140,255,.7)",
-        borderColor: "#BC8CFF",
-        borderWidth: 1,
-        borderRadius: 4,
-      }]
+      datasets: [{ label: metricaLabel, data: dadosEstados, backgroundColor: "rgba(188,140,255,.7)", borderColor: "#BC8CFF", borderWidth: 1, borderRadius: 4 }]
     },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { font: { size: 11 } } },
-        y: { ticks: { callback: v => fmtFOB(v), font: { size: 10 } } }
-      }
-    }
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { font: { size: 11 } } }, y: { ticks: { callback: fmtEixo, font: { size: 10 } } } } }
   });
 
   // Tabela portos
-  const totalPortoFOB = portos.fob.reduce((a,b) => a+b, 0);
-  const tbody = document.getElementById("tbodyPortos");
-  tbody.innerHTML = portos.labels.map((p, i) => {
-    const pct = totalPortoFOB > 0 ? (portos.fob[i] / totalPortoFOB * 100) : 0;
+  const totalRef = isFOB
+    ? portos.fob.reduce((a,b) => a+b, 0)
+    : portos.kg.reduce((a,b)  => a+b, 0);
+
+  document.getElementById("tbodyPortos").innerHTML = portos.labels.map((p, i) => {
+    const pct = totalRef > 0 ? ((isFOB ? portos.fob[i] : portos.kg[i]) / totalRef * 100) : 0;
     return `
       <tr>
         <td class="mono">${String(i+1).padStart(2,'0')}</td>
